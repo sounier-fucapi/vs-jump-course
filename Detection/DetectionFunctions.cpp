@@ -423,12 +423,9 @@ namespace Detection {
 						DetectionValues::currentDirectionKey = dirVK;
 						DetectionValues::executingJump = true;
 						// Ensure the chosen direction key is held (detectMovement should already be holding it), but press if not
-						// Press and wait a little longer to improve reliability with games that require the direction to be
-						// held for a short time before the action key (SPACE) is sent.
+						// Press direction and immediately press SPACE with no additional delay to avoid a tiny movement
+						// occurring before the jump (short delays here caused a brief step in some games).
 						MapKeys::PressKey(dirVK);
-						// short delay to ensure the OS and the game register the directional key before issuing SPACE
-						// reduced from 120ms to 20ms to avoid a small unwanted step before the jump
-						std::this_thread::sleep_for(std::chrono::milliseconds(10));
 
 							// Execute the stored jump: SPACE down, wait storedJumpPower, SPACE up
 							int spaceVK = 0x20; // default
